@@ -23,22 +23,24 @@ magpie-agent-reeve/
 
 ### 1. 添加插件到 Magpie
 
-**方式一（推荐）：通过 CLI 从 GitHub 直接安装**
+**方式一（推荐）：通过 Magpie CLI 安装官方社区包**
 
 ```bash
-magpie plugin add github:MokitaStark/magpie-agent-reeve
+magpie plugin add @magpie-community/agent-reeve
 ```
 
-**方式二：从本地目录安装（开发调试）**
+**方式二：通过 Magpie 桌面应用安装**
+
+打开 Magpie 应用 → **插件 → 发现 → Agent**，找到 **Reeve**（`@magpie-community/agent-reeve`）一键安装。
+
+**方式三：本地开发调试**
 
 ```bash
 git clone https://github.com/MokitaStark/magpie-agent-reeve.git
 magpie plugin add ./magpie-agent-reeve
 ```
 
-**方式三：通过 Magpie 桌面应用添加**
-
-打开 Magpie 应用 → **设置 → 插件**，输入 `github:MokitaStark/magpie-agent-reeve` 或添加本地文件夹。
+> **注意**：请勿同时安装 `@magpie-community/agent-reeve` 与本仓库本地/GitHub 版本（两者共用同一 Agent ID `reeve`，重复安装会导致冲突）。
 
 ### 2. 初始化 Reeve 本地配置
 
