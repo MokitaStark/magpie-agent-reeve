@@ -1,0 +1,38 @@
+{
+  "name": "magpie-agent-reeve",
+  "version": "0.1.0",
+  "description": "Magpie agent plugin for Reeve — route Reeve through Magpie's local AI gateway",
+  "type": "module",
+  "author": "MokitaStark",
+  "homepage": "https://github.com/MokitaStark/magpie-agent-reeve#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MokitaStark/magpie-agent-reeve.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MokitaStark/magpie-agent-reeve/issues"
+  },
+  "scripts": {
+    "test": "bun test ./agent.test.mjs"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-agent",
+    "reeve"
+  ],
+  "license": "MIT",
+  "files": [
+    "agent.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "magpie": {
+    "name": "Reeve",
+    "agent": "./agent.js",
+    "summary": {
+      "en": "Connect Reeve to Magpie's AI gateway with automatic model sync and fallback.",
+      "zh": "将 Reeve 接入 Magpie 本地 AI 网关，自动同步模型列表与默认路由。"
+    }
+  }
+}
