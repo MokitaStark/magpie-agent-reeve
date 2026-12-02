@@ -104,8 +104,7 @@ export function connect({ gateway, models = [] } = {}) {
   }
 
   return {
-    "gateway.baseUrl": baseUrl,
-    "gateway.apiKey": apiKey,
+    gateway: { baseUrl, apiKey },
     models: { ...mergedModels },
   }
 }

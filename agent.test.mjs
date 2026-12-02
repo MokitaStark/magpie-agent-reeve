@@ -73,8 +73,12 @@ describe("magpie-agent-reeve", () => {
       ],
     })
 
-    expect(result["gateway.baseUrl"]).toBe("http://127.0.0.1:3425/v1")
-    expect(result["gateway.apiKey"]).toBe("magpie-agent-reeve-secret")
+    expect(result.gateway).toEqual({
+      baseUrl: "http://127.0.0.1:3425/v1",
+      apiKey: "magpie-agent-reeve-secret",
+    })
+    expect("gateway.baseUrl" in result).toBe(false)
+    expect("gateway.apiKey" in result).toBe(false)
     expect(Object.keys(result.models)).toEqual([
       "anthropic/claude-sonnet-4-6",
       "google/gemini-2.5-pro",
