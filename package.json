@@ -1,6 +1,6 @@
 {
   "name": "magpie-agent-reeve",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Magpie agent plugin for Reeve — route Reeve through Magpie's local AI gateway",
   "type": "module",
   "author": "MokitaStark",

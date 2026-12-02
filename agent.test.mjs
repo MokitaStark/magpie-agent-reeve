@@ -24,7 +24,7 @@ describe("magpie-agent-reeve", () => {
     expect(list).toEqual([{ value: "local-1", model: "gpt-4.1-mini", direct: "openai" }])
   })
 
-  it("maps gateway credentials, models, limits, and pricing in connect()", () => {
+  it("maps gateway credentials, models, limits, and pricing (including cache) in connect()", () => {
     const result = connect({
       gateway: {
         url: "http://127.0.0.1:3425",
@@ -40,12 +40,28 @@ describe("magpie-agent-reeve", () => {
           pricing: {
             prompt: "0.000003",
             completion: "0.000015",
+            input_cache_read: "0.0000003",
+            input_cache_write: "0.00000375",
           },
+        },
+        {
+          id: "google/gemini-2.5-pro",
+          context: 1000000,
+          output: 500000, // 满足最新版 Reeve 1,000,000 输出上限，不截断
+        },
+        {
+          id: "default/fallback-limits",
         },
         {
           id: "openai/gpt-5",
           context: 4000,
           output: 8000, // 超过 contextWindow，应自动收敛
+        },
+        {
+          id: "__proto__",
+        },
+        {
+          id: "constructor",
         },
         {
           id: "",
@@ -55,7 +71,12 @@ describe("magpie-agent-reeve", () => {
 
     expect(result["gateway.baseUrl"]).toBe("http://127.0.0.1:3425/v1")
     expect(result["gateway.apiKey"]).toBe("magpie-agent-reeve-secret")
-    expect(Object.keys(result.models)).toEqual(["anthropic/claude-sonnet-4-6", "openai/gpt-5"])
+    expect(Object.keys(result.models)).toEqual([
+      "anthropic/claude-sonnet-4-6",
+      "google/gemini-2.5-pro",
+      "default/fallback-limits",
+      "openai/gpt-5",
+    ])
 
     expect(result.models["anthropic/claude-sonnet-4-6"]).toEqual({
       id: "anthropic/claude-sonnet-4-6",
@@ -65,6 +86,24 @@ describe("magpie-agent-reeve", () => {
       maxOutputTokens: 16384,
       inputPrice: 3,
       outputPrice: 15,
+      cacheReadPrice: 0.3,
+      cacheWritePrice: 3.75,
+    })
+
+    expect(result.models["google/gemini-2.5-pro"]).toEqual({
+      id: "google/gemini-2.5-pro",
+      name: "google/gemini-2.5-pro",
+      provider: "openai-compatible",
+      contextWindow: 1000000,
+      maxOutputTokens: 500000,
+    })
+
+    expect(result.models["default/fallback-limits"]).toEqual({
+      id: "default/fallback-limits",
+      name: "default/fallback-limits",
+      provider: "openai-compatible",
+      contextWindow: 256000,
+      maxOutputTokens: 128000,
     })
 
     expect(result.models["openai/gpt-5"]).toEqual({
@@ -74,5 +113,10 @@ describe("magpie-agent-reeve", () => {
       contextWindow: 4000,
       maxOutputTokens: 2000,
     })
+  })
+
+  it("rejects invalid gateway.v1 URLs", () => {
+    expect(() => connect({ gateway: { v1: "not-a-url", key: "k" } })).toThrow()
+    expect(() => connect({ gateway: { v1: "ftp://127.0.0.1:3425/v1", key: "k" } })).toThrow()
   })
 })

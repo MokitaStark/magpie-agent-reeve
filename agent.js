@@ -22,13 +22,13 @@ function normalizeLimits(model) {
   const contextWindow =
     Number.isFinite(rawContext) && rawContext >= 2048 && rawContext <= 4_000_000
       ? Math.floor(rawContext)
-      : 128_000
+      : 256_000
 
   const rawOutput = Number(model?.output)
   let maxOutputTokens =
-    Number.isFinite(rawOutput) && rawOutput >= 1 && rawOutput <= 200_000
+    Number.isFinite(rawOutput) && rawOutput >= 1 && rawOutput <= 1_000_000
       ? Math.floor(rawOutput)
-      : 16_384
+      : 128_000
 
   if (maxOutputTokens >= contextWindow) {
     maxOutputTokens = Math.max(1, Math.floor(contextWindow / 2))
@@ -93,8 +93,12 @@ export function connect({ gateway, models = [] } = {}) {
     }
     const inputPrice = toPricePerMillion(item.pricing?.prompt)
     const outputPrice = toPricePerMillion(item.pricing?.completion)
+    const cacheReadPrice = toPricePerMillion(item.pricing?.input_cache_read)
+    const cacheWritePrice = toPricePerMillion(item.pricing?.input_cache_write)
     if (inputPrice !== undefined) entry.inputPrice = inputPrice
     if (outputPrice !== undefined) entry.outputPrice = outputPrice
+    if (cacheReadPrice !== undefined) entry.cacheReadPrice = cacheReadPrice
+    if (cacheWritePrice !== undefined) entry.cacheWritePrice = cacheWritePrice
     mergedModels[id] = entry
   }
 
