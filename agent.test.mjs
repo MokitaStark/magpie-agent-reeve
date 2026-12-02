@@ -2,7 +2,9 @@ import { describe, expect, it } from "bun:test"
 import { agent, connect, own } from "./agent.js"
 
 describe("magpie-agent-reeve", () => {
-  it("exports valid Magpie agent metadata", () => {
+  it("exports valid Magpie agent metadata", async () => {
+    const pkg = await Bun.file(new URL("./package.json", import.meta.url)).json()
+    const expectedIcon = "https://raw.githubusercontent.com/MokitaStark/reeve-releases/main/assets/logo/reeve-mark-512.png"
     expect(agent.id).toBe("reeve")
     expect(agent.name).toBe("Reeve")
     expect(agent.config).toBe("~/.config/reeve/models.json")
@@ -10,6 +12,8 @@ describe("magpie-agent-reeve", () => {
     expect(agent.model).toBe("defaultModel")
     expect(agent.merge).toEqual(["models"])
     expect(agent.ua).toContain("reeve")
+    expect(agent.icon).toBe(expectedIcon)
+    expect(pkg.magpie.icon).toBe(expectedIcon)
   })
 
   it("extracts Reeve own models from local models.json", () => {

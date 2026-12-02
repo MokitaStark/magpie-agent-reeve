@@ -47,6 +47,7 @@ export const agent = {
   model: "defaultModel",
   merge: ["models"],
   ua: ["reeve"],
+  icon: "https://raw.githubusercontent.com/MokitaStark/reeve-releases/main/assets/logo/reeve-mark-512.png",
   notice: "Reeve 会自动读取新配置，下一次对话将使用所选模型。",
 }
 

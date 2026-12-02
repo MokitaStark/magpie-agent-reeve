@@ -1,6 +1,6 @@
 {
   "name": "magpie-agent-reeve",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Magpie agent plugin for Reeve — route Reeve through Magpie's local AI gateway",
   "type": "module",
   "author": "MokitaStark",
@@ -30,6 +30,7 @@
   "magpie": {
     "name": "Reeve",
     "agent": "./agent.js",
+    "icon": "https://raw.githubusercontent.com/MokitaStark/reeve-releases/main/assets/logo/reeve-mark-512.png",
     "summary": {
       "en": "Connect Reeve to Magpie's AI gateway with automatic model sync and fallback.",
       "zh": "将 Reeve 接入 Magpie 本地 AI 网关，自动同步模型列表与默认路由。"
